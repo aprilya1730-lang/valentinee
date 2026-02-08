@@ -1,0 +1,64 @@
+import { useState } from "react";
+import "./App.css";
+
+const phrases = [
+    "no",
+    "r u sure?",
+    "realy sure?",
+    "chicoo pleasee",
+    "babee js say yes",
+    "huhuu im gonna cry...",
+    "u r breakin m tinyy little heart ;(",
+];
+
+function App() {
+    const [noCount, setNoCount] = useState(0);
+    const [yesPressed, setYesPressed] = useState(false);
+    const yesButtonsize = noCount * 20 + 16;
+
+    function handleNoClick() {
+        setNoCount(noCount + 1);
+    }
+
+    function getNoVuttonText() {
+        return phrases[Math.min(noCount, phrases.length - 1)];
+    }
+
+    return (
+        <div className="valentine-container">
+            {yesPressed ? (
+                <>
+                <img
+                alt="bears kissing"
+                src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif"
+                />
+                <div className="text">Yay!!!!</div>
+                </>
+            ) : (
+                <>
+                <img
+                alt="bear with hearts"
+                src="https://tenor.com/en-GB/view/jumping-bear-hearts-no-png-gif-6089043773656829204"
+                />
+
+                <div>will u be my valentinee??</div>
+                <div>
+                    <button
+                    className="yesButton"
+                    style={{ fontSize: yesButtonSize }}
+                    onClick={() => setYesPressed(true)}
+                    >
+                        Yes
+                    </button>
+                    <button onClick={handleNoClick} classname="noButton">
+                        {getNoButonText()}
+                    </button>
+                </div>
+            </>
+            )}
+        </div>
+    );
+}
+
+
+}
